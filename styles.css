@@ -359,7 +359,7 @@ input,textarea{line-height:1.45}
   .review-btn-prev,.review-btn-next{width:42px;height:42px;min-height:42px}
 }
 
-/* Mobile packages: swipeable ROOT → BLOSSOM → BLOOM cards */
+/* Mobile packages: swipeable LIFT → ELEVATE → ACCELERATE cards */
 .package-btn,.package-dots{display:none}
 @media (max-width:900px){
   .package-carousel{margin-top:34px}
@@ -1205,3 +1205,5 @@ h1,h2,h3,.package-price span{font-family:"Playfair Display",serif!important}
 .page-intro .lead{margin-bottom:0}
 .estimate-link{text-align:center;margin:8px auto 64px}
 .estimate-link a{font-size:1rem;color:var(--forest);text-decoration:underline;text-underline-offset:4px}
+
+.pkg-icon{width:.85em;height:.85em;vertical-align:-.12em;margin-right:.35em;flex:none}

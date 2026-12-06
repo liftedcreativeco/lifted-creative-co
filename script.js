@@ -129,9 +129,9 @@ function initReviewCarousel() {
 initReviewCarousel();
 
 const services = {
-  root: { name: 'ROOT', price: 1550, type: 'recurring', management: true },
-  blossom: { name: 'BLOSSOM', price: 2300, type: 'recurring', management: true },
-  bloom: { name: 'BLOOM', price: 3800, type: 'recurring', management: true },
+  lift: { name: 'LIFT', price: 1550, type: 'recurring', management: true },
+  elevate: { name: 'ELEVATE', price: 2300, type: 'recurring', management: true },
+  accelerate: { name: 'ACCELERATE', price: 3800, type: 'recurring', management: true },
   essential: { name: 'Essential Shoot \u2014 Standalone Content Creation', price: 1600, type: 'oneTime', contentCreation: true },
   signature: { name: 'Signature Shoot \u2014 Standalone Content Creation', price: 2800, type: 'oneTime', contentCreation: true },
   intensive: { name: 'Full-Day Content Intensive \u2014 Standalone Content Creation', price: 5000, type: 'oneTime', contentCreation: true },
@@ -233,7 +233,7 @@ document.querySelectorAll('[data-toggle-service]').forEach(button => {
     const service = services[id];
     if (!service) return;
     if (service.management) {
-      ['root', 'blossom', 'bloom'].forEach(other => { if (other !== id) selected.delete(other); });
+      ['lift', 'elevate', 'accelerate'].forEach(other => { if (other !== id) selected.delete(other); });
     }
     if (service.contentCreation) {
       ['essential', 'signature', 'intensive'].forEach(other => { if (other !== id) selected.delete(other); });
@@ -255,7 +255,7 @@ document.querySelectorAll('[data-custom-quote]').forEach(box => {
 
 
 // Preselect services from URL parameters on the builder page.
-// ?package=root|blossom|bloom, ?shoot=essential|signature|intensive,
+// ?package=lift|elevate|accelerate (old root|blossom|bloom slugs still work), ?shoot=essential|signature|intensive,
 // ?addon=meta-ads (a single add-on, or a comma-separated list).
 // Values are case-insensitive; add-on slugs accept common variants.
 const builderParams = new URLSearchParams(window.location.search);
@@ -263,7 +263,7 @@ const preselectId = (value, map) => {
   if (!value) return null;
   return map[value.trim().toLowerCase()] || null;
 };
-const preselectedPackage = preselectId(builderParams.get('package'), { root: 'root', blossom: 'blossom', bloom: 'bloom' });
+const preselectedPackage = preselectId(builderParams.get('package'), { root: 'lift', blossom: 'elevate', bloom: 'accelerate', lift: 'lift', elevate: 'elevate', accelerate: 'accelerate' });
 if (preselectedPackage && services[preselectedPackage] && services[preselectedPackage].management) selected.add(preselectedPackage);
 const preselectedShoot = preselectId(builderParams.get('shoot'), { essential: 'essential', signature: 'signature', intensive: 'intensive' });
 if (preselectedShoot && services[preselectedShoot] && services[preselectedShoot].contentCreation) selected.add(preselectedShoot);
@@ -363,7 +363,7 @@ initWorkCarousel();
   }
 })();
 
-// Mobile package carousel: ROOT → BLOSSOM → BLOOM
+// Mobile package carousel: LIFT → ELEVATE → ACCELERATE
 (function initPackageCarousel() {
   const carousel = document.querySelector('[data-package-carousel]');
   if (!carousel) return;
