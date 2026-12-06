@@ -1,0 +1,37 @@
+name: Unzip site files v14
+on:
+  push:
+    paths:
+      - '.github/workflows/unzip-v14.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract site files
+        run: |
+          set -e
+          rm -rf extracted __MACOSX
+          unzip -o meld-preview-v14-deploy.zip -d extracted
+          rm meld-preview-v14-deploy.zip
+          shopt -s dotglob nullglob
+          top=(extracted/*)
+          if [ "${#top[@]}" -eq 1 ] && [ -d "${top[0]}" ]; then
+            mv "${top[0]}"/* .
+          else
+            mv extracted/* .
+          fi
+          rm -rf extracted __MACOSX
+          ls -la
+          test -f index.html
+      - name: Commit extracted files
+        run: |
+          git config user.name "liftedcreativeco"
+          git config user.email "liftedcreativeco@gmail.com"
+          git add -A
+          git status --short
+          git commit -m "Extract site files from meld-preview-v14-deploy.zip" || echo "Nothing to commit"
+          git push
