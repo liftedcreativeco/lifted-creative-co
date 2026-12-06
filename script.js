@@ -232,11 +232,9 @@ document.querySelectorAll('[data-toggle-service]').forEach(button => {
     const id = button.getAttribute('data-toggle-service');
     const service = services[id];
     if (!service) return;
-    if (service.management) {
-      ['lift', 'elevate', 'accelerate'].forEach(other => { if (other !== id) selected.delete(other); });
-    }
-    if (service.contentCreation) {
-      ['essential', 'signature', 'intensive'].forEach(other => { if (other !== id) selected.delete(other); });
+    if (service.management || service.contentCreation) {
+      // Step 1 is one choice: a management package OR a one-time shoot, never both.
+      ['lift', 'elevate', 'accelerate', 'essential', 'signature', 'intensive'].forEach(other => { if (other !== id) selected.delete(other); });
     }
     const wasSelected = selected.has(id);
     if (wasSelected) selected.delete(id); else selected.add(id);
@@ -266,7 +264,10 @@ const preselectId = (value, map) => {
 const preselectedPackage = preselectId(builderParams.get('package'), { root: 'lift', blossom: 'elevate', bloom: 'accelerate', lift: 'lift', elevate: 'elevate', accelerate: 'accelerate' });
 if (preselectedPackage && services[preselectedPackage] && services[preselectedPackage].management) selected.add(preselectedPackage);
 const preselectedShoot = preselectId(builderParams.get('shoot'), { essential: 'essential', signature: 'signature', intensive: 'intensive' });
-if (preselectedShoot && services[preselectedShoot] && services[preselectedShoot].contentCreation) selected.add(preselectedShoot);
+if (preselectedShoot && services[preselectedShoot] && services[preselectedShoot].contentCreation) {
+  ['lift', 'elevate', 'accelerate'].forEach(other => selected.delete(other));
+  selected.add(preselectedShoot);
+}
 const addonSlugs = { 'meta-ads': 'meta', meta: 'meta', organic: 'organic', 'organic-amplification': 'organic', 'organic-content-amplification': 'organic', 'dm-automation': 'dm', dm: 'dm', 'custom-dm-automation': 'dm', highlights: 'highlights', 'highlights-funnel': 'highlights', 'custom-highlights-funnel': 'highlights', 'link-in-bio': 'linkbio', linkbio: 'linkbio' };
 (builderParams.getAll('addon').join(',') || '').split(',').forEach(raw => {
   const id = preselectId(raw, addonSlugs);
