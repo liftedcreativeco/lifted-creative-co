@@ -199,7 +199,10 @@ function updateBouquet() {
   const mobileBar = document.querySelector('.mobile-estimate-bar');
   if (mobileTotal) mobileTotal.textContent = `${formatStarting(initial)}${customQuotes.size ? ' + custom quote' : ''}`;
   if (mobileBar) mobileBar.classList.toggle('show', selected.size > 0 || customQuotes.size > 0);
-  if (commitmentEl) commitmentEl.textContent = management ? `${management.name}: ${money.format(management.price * 3)} over three months` : 'No management package selected';
+  if (commitmentEl) {
+    commitmentEl.textContent = management ? 'Three-month initial commitment required, billed every four weeks.' : '';
+    commitmentEl.hidden = !management;
+  }
   if (flag) flag.classList.toggle('show', selected.has('meta') && selected.has('organic'));
 
   document.querySelectorAll('[data-service-card]').forEach(card => {
@@ -222,6 +225,7 @@ function updateBouquet() {
     lines.push(`Estimated recurring / 4 weeks: ${money.format(recurring)}`);
     lines.push(`Estimated one-time: ${money.format(oneTime)}`);
     lines.push(`Estimated initial (first 4 weeks + one-time selections): ${formatStarting(initial)}${customQuotes.size ? ' + custom quote' : ''}`);
+    if (management) lines.push('Three-month initial commitment required, billed every four weeks.');
     lines.push('Advertising spend and third-party software costs are excluded. Totals are preliminary estimates, not binding quotes.');
     hiddenSummary.value = lines.join('\n');
   }
@@ -431,7 +435,8 @@ function populateEstimateModal() {
   const oneTimeEl = document.querySelector('[data-one-time]');
   const initialEl = document.querySelector('[data-initial]');
   if (modalSummary && list) modalSummary.innerHTML = list.innerHTML;
-  if (modalTotals) modalTotals.innerHTML = `<div class="summary-row"><span>Estimated recurring / 4 weeks</span><strong>${recurringEl ? recurringEl.textContent : '$0'}</strong></div><div class="summary-row"><span>Estimated one-time</span><strong>${oneTimeEl ? oneTimeEl.textContent : '$0'}</strong></div><div class="summary-row"><span>Estimated initial</span><strong>${initialEl ? initialEl.textContent : '$0'}</strong></div>`;
+  const hasManagement = [...selected].some(id => services[id] && services[id].management);
+  if (modalTotals) modalTotals.innerHTML = `<div class="summary-row"><span>Estimated recurring / 4 weeks</span><strong>${recurringEl ? recurringEl.textContent : '$0'}</strong></div><div class="summary-row"><span>Estimated one-time</span><strong>${oneTimeEl ? oneTimeEl.textContent : '$0'}</strong></div><div class="summary-row"><span>Estimated initial</span><strong>${initialEl ? initialEl.textContent : '$0'}</strong></div>${hasManagement ? '<p class="note">Three-month initial commitment required, billed every four weeks.</p>' : ''}`;
 }
 if (estimateModal) {
   document.querySelectorAll('[data-view-estimate]').forEach(button => button.addEventListener('click', () => { populateEstimateModal(); if (typeof estimateModal.showModal === 'function') estimateModal.showModal(); else estimateModal.setAttribute('open',''); }));
