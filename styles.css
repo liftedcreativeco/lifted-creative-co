@@ -1222,3 +1222,15 @@ h1,h2,h3,.package-price span{font-family:"Playfair Display",serif!important}
   .meld-header .nav{background:#000!important;border-bottom:1px solid rgba(255,255,255,.12)!important}
   .meld-header .dropdown{background:transparent!important;border:0!important;box-shadow:none!important}
 }
+
+/* ---- v30 (Dec 6): L favicon + homepage socials ---- */
+.socials-section{padding-top:72px!important;padding-bottom:72px!important;background:#fff!important}
+.socials-inner{max-width:920px;margin:0 auto;display:grid;grid-template-columns:220px 1fr;gap:36px;align-items:center}
+.socials-image{width:220px;height:220px;object-fit:contain;border-radius:28px;background:#fff}
+.socials-inner h2{margin:0 0 12px}
+.socials-links{margin-top:22px;display:flex;gap:12px;flex-wrap:wrap}
+@media (max-width:760px){
+  .socials-inner{grid-template-columns:1fr;text-align:center;justify-items:center}
+  .socials-image{width:190px;height:190px}
+  .socials-links{justify-content:center}
+}
