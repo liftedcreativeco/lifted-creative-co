@@ -1234,3 +1234,12 @@ h1,h2,h3,.package-price span{font-family:"Playfair Display",serif!important}
   .socials-image{width:190px;height:190px}
   .socials-links{justify-content:center}
 }
+
+/* ---- v33 (Dec 6): Yum Yum copy paired with its videos ---- */
+.yum-features{display:grid;gap:24px}
+.yum-feature{display:grid;grid-template-columns:1fr 360px;gap:28px;align-items:start;background:#fff;border:1px solid #E8E8E3;border-radius:24px;padding:28px}
+.yum-feature h2{margin-top:0}
+.yum-feature .embed-wrap{margin:0;min-height:0}
+@media (max-width:860px){
+  .yum-feature{grid-template-columns:1fr}
+}
