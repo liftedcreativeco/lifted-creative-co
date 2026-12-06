@@ -1207,3 +1207,18 @@ h1,h2,h3,.package-price span{font-family:"Playfair Display",serif!important}
 .estimate-link a{font-size:1rem;color:var(--forest);text-decoration:underline;text-underline-offset:4px}
 
 .pkg-icon{width:.85em;height:.85em;vertical-align:-.12em;margin-right:.35em;flex:none}
+
+/* ---- v29 (Dec 6): black navigation bar, white logo/menu ---- */
+.site-header.meld-header{background:#000!important;border-bottom:1px solid rgba(255,255,255,.12)!important;backdrop-filter:none!important}
+.site-header.meld-header.scrolled{border-bottom-color:rgba(255,255,255,.12)!important;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.meld-header .nav a{color:#fff!important}
+.meld-header .nav a:hover{text-decoration-color:#B0B8A6!important}
+.meld-header .menu-btn{color:#fff!important}
+.meld-header .nav-chevron{color:#fff!important}
+.meld-header .dropdown{background:#000!important;border:1px solid rgba(255,255,255,.14)!important;box-shadow:0 18px 40px rgba(0,0,0,.28)!important}
+.meld-header .dropdown a{color:#fff!important}
+.meld-header .dropdown a:hover{background:rgba(255,255,255,.08)!important}
+@media (max-width:900px){
+  .meld-header .nav{background:#000!important;border-bottom:1px solid rgba(255,255,255,.12)!important}
+  .meld-header .dropdown{background:transparent!important;border:0!important;box-shadow:none!important}
+}
