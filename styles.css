@@ -1128,3 +1128,11 @@ h1{letter-spacing:-1px}
   .hero-slide-photo .hero-photo-copy{grid-column:auto;grid-row:auto}
   .hero-slide-photo .hero-photo{grid-column:auto;grid-row:auto}
 }
+
+/* v15: mobile header stacks (logo row, nav wraps below) + BTS without embed */
+@media (max-width:640px){
+  .site-header .header-inner{flex-direction:column!important;align-items:flex-start!important;justify-content:flex-start!important;padding:14px 16px 10px!important;gap:8px!important}
+  .site-header .nav{flex-wrap:wrap!important;white-space:normal!important;overflow:visible!important;gap:8px 18px!important;font-size:.86rem!important}
+  .site-header .nav a{white-space:normal!important}
+  .bts-inner{grid-template-columns:1fr!important;max-width:640px}
+}
