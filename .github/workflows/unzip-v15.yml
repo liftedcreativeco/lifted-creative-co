@@ -1,0 +1,30 @@
+name: Unzip site files v15
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract site files
+        run: |
+          set -e
+          ls -la
+          unzip -o meld-preview-v15-deploy.zip -d .
+          rm meld-preview-v15-deploy.zip
+          rm -rf __MACOSX
+          ls -la
+          test -f index.html
+      - name: Commit extracted files
+        run: |
+          git config user.name "liftedcreativeco"
+          git config user.email "liftedcreativeco@gmail.com"
+          git add -A
+          git status --short
+          git commit -m "Extract site files from meld-preview-v15-deploy.zip" || echo "Nothing to commit"
+          git push
