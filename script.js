@@ -135,8 +135,8 @@ const services = {
   essential: { name: 'Essential Shoot \u2014 Standalone Content Creation', price: 1600, type: 'oneTime', contentCreation: true },
   signature: { name: 'Signature Shoot \u2014 Standalone Content Creation', price: 2800, type: 'oneTime', contentCreation: true },
   intensive: { name: 'Full-Day Content Intensive \u2014 Standalone Content Creation', price: 5000, type: 'oneTime', contentCreation: true },
-  meta: { name: 'Meta Ads Management', price: 950, type: 'recurring', proposed: true },
-  organic: { name: 'Organic Content Amplification', price: 300, type: 'recurring', proposed: true },
+  meta: { name: 'Meta Ads Management', price: 950, type: 'recurring' },
+  organic: { name: 'Organic Content Amplification', price: 300, type: 'recurring' },
   dm: { name: 'Custom DM Automation', price: 485, type: 'oneTime' },
   highlights: { name: 'Custom Highlights Funnel', price: 350, type: 'oneTime' },
   linkbio: { name: 'Link-in-Bio Optimization', price: 150, type: 'oneTime' }
@@ -175,7 +175,7 @@ function updateBouquet() {
 
     const row = document.createElement('div');
     row.className = 'summary-row';
-    row.innerHTML = `<span>${service.name}${service.proposed ? ' *' : ''}</span><strong>${money.format(service.price)}${service.type === 'recurring' ? ' / 4 weeks' : ''}</strong>`;
+    row.innerHTML = `<span>${service.name}</span><strong>${money.format(service.price)}${service.type === 'recurring' ? ' / 4 weeks' : ''}</strong>`;
     list.appendChild(row);
   });
 
@@ -216,7 +216,7 @@ function updateBouquet() {
   if (hiddenSummary) {
     const lines = [...selected].map(id => {
       const s = services[id];
-      return `${s.name}: ${money.format(s.price)} ${s.type === 'recurring' ? 'per 4 weeks' : 'one-time'}${s.proposed ? ' (proposed pricing pending final approval)' : ''}`;
+      return `${s.name}: ${money.format(s.price)} ${s.type === 'recurring' ? 'per 4 weeks' : 'one-time'}`;
     });
     customQuotes.forEach(name => lines.push(`${name}: custom quote requested`));
     lines.push(`Estimated recurring / 4 weeks: ${money.format(recurring)}`);
