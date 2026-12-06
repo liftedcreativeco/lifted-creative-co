@@ -10,9 +10,13 @@
   <meta property="og:title" content="Northern Virginia Social Media Agency | Lifted Creative Co.">
   <meta property="og:description" content="Lifted Creative Co. is a Northern Virginia social media agency specializing in social media strategy, on-site content creation, management and Meta advertising.">
   <meta property="og:type" content="website">
+  <link rel="icon" type="image/png" href="assets/lifted-logo.png">
+  <meta property="og:image" content="https://liftedcreativeco.com/assets/lifted-logo.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://liftedcreativeco.com/assets/lifted-logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"Organization","name":"Lifted Creative Co.","url":"https://liftedcreativeco.com/","email":"liftedcreativeco@gmail.com","telephone":"+1-571-252-9652","founder":{"@type":"Person","name":"Rachel Vieira"}}
@@ -26,20 +30,20 @@
       <nav class="nav" id="nav" aria-label="Primary navigation">
         <a href="index.html">Home</a>
         <span class="has-menu">
-          <a href="work-samples.html">Work Samples</a>
+          <a href="work-samples.html">Work Samples <span class="nav-chevron" aria-hidden="true">⌄</span></a>
           <span class="dropdown">
             <a href="marketing-portfolio.html">Medical &amp; Aesthetics</a>
             <a href="food--hospitality.html">Food &amp; Hospitality</a>
           </span>
         </span>
         <span class="has-menu connect-menu">
-          <a href="#page-1" aria-haspopup="true">Let's Connect</a>
+          <a href="#page-1" aria-haspopup="true">Let's Connect <span class="nav-chevron" aria-hidden="true">⌄</span></a>
           <span class="dropdown">
             <a href="#page-1">Send an inquiry</a>
-            <a href="custom-marketing-services.html#builder">Get Estimate</a>
+            <a href="build-your-estimate.html#builder">Get Estimate</a>
           </span>
         </span>
-        <a href="custom-marketing-services.html">Social Media Estimate</a>
+        <a href="build-your-estimate.html">Social Media Estimate</a>
       </nav>
     </div>
   </header>
@@ -55,23 +59,24 @@
         </div>
       </div>
       <div class="hero-slide hero-slide-photo" data-hero-slide aria-hidden="true">
-        <img class="hero-photo hero-photo--portrait" src="assets/give-your-brand-a-facelift.png" alt="Give your brand a facelift.">
+        <img class="hero-photo hero-photo--portrait" src="assets/give-your-brand-a-facelift.webp" alt="Give your brand a facelift.">
         <div class="hero-photo-copy">
           <h2>Get an instant social media estimate</h2>
           <p>Let's give your brand a facelift.</p>
-          <div class="button-row"><a class="btn" href="custom-marketing-services.html">Build My Estimate</a></div>
+          <div class="button-row"><a class="btn" href="build-your-estimate.html">Build My Estimate</a></div>
         </div>
       </div>
       <div class="hero-dots" aria-label="Homepage introduction slides">
         <button type="button" data-hero-dot aria-label="Show introduction slide"></button>
         <button type="button" data-hero-dot aria-label="Show estimate slide"></button>
       </div>
+      <button class="hero-pause" type="button" data-hero-pause aria-label="Pause slideshow">❚❚</button>
     </section>
 
     <section class="section" aria-labelledby="philosophy-heading">
       <div class="philosophy-grid">
         <div class="about-image">
-          <img src="assets/rachel-headshot.png" alt="Rachel Vieira, founder of Lifted Creative Co.">
+          <img src="assets/rachel-headshot.webp" alt="Rachel Vieira, founder of Lifted Creative Co.">
         </div>
         <div class="copy">
           <h2 id="philosophy-heading">Hi, I'm Rachel.</h2>
@@ -151,6 +156,14 @@
       </div>
     </section>
 
+    <section class="stat-strip" aria-label="Results">
+      <div class="inner stat-grid">
+        <div class="stat"><span class="stat-num">7k &rarr; 38k</span><span class="stat-label">Instagram followers grown</span></div>
+        <div class="stat"><span class="stat-num">300,000+</span><span class="stat-label">organic views</span></div>
+        <div class="stat"><span class="stat-num">8+ years</span><span class="stat-label">digital marketing experience</span></div>
+      </div>
+    </section>
+
     <section class="section dark-section" aria-labelledby="kind-words-heading">
       <div class="inner">
       <h2 id="kind-words-heading">Kind Words</h2>
@@ -177,17 +190,29 @@
       </div>
     </section>
 
+    <section class="section how-strip" aria-labelledby="how-heading">
+      <div class="inner">
+        <p class="eyebrow">How it works</p>
+        <h2 id="how-heading">Simple from the start</h2>
+        <ol class="how-steps">
+          <li><span class="how-num">1</span><h3>Build your estimate</h3><p>Pick a package or standalone services and see your starting estimate in a few steps.</p></li>
+          <li><span class="how-num">2</span><h3>We plan your content</h3><p>Strategy, creative direction and a content plan tailored to your brand and audience.</p></li>
+          <li><span class="how-num">3</span><h3>You approve &amp; we post</h3><p>You review the plan, and we handle filming, editing, publishing and optimization.</p></li>
+        </ol>
+      </div>
+    </section>
+
     <section class="section alt" id="packages" aria-labelledby="packages-heading">
       <div class="inner">
         <p class="eyebrow">Packages</p>
         <h2 id="packages-heading">Social Media Management Packages</h2>
-        <p class="lead">From planning your content and directing your shoots to managing distribution and analyzing performance, I take care of the strategy and creative behind your social media.</p>
-        <p class="lead">Choose the level of content production that works for your business.</p>
+        <p class="lead">From planning your content and directing your shoots to managing distribution and analyzing performance, I take care of the strategy and creative behind your social media — choose the level of content production that works for your business.</p>
         <div class="package-carousel" data-package-carousel>
           <div class="package-viewport">
             <div class="package-grid" data-package-track>
           <article class="package-card">
             <h3>ROOT</h3>
+            <p class="package-tagline">For getting started</p>
             <ul class="package-list">
               <li><strong>2</strong> original posts per week</li>
               <li><strong>8</strong> original content pieces per cycle</li>
@@ -199,10 +224,12 @@
               <li>Personalized Stories strategy guide</li>
             </ul>
             <div class="package-price"><span>$1,550</span><small>per 4 weeks</small><em>Three-month initial commitment required, billed every four weeks.</em></div>
+            <a class="btn package-cta" href="build-your-estimate.html?package=root#builder">Choose ROOT</a>
           </article>
           <article class="package-card featured">
             <p class="package-kicker">Most popular</p>
             <h3>BLOSSOM</h3>
+            <p class="package-tagline">For steady growth</p>
             <ul class="package-list">
               <li><strong>3</strong> original posts per week</li>
               <li><strong>12</strong> original content pieces per cycle</li>
@@ -214,9 +241,11 @@
               <li>Personalized Stories strategy guide</li>
             </ul>
             <div class="package-price"><span>$2,300</span><small>per 4 weeks</small><em>Three-month initial commitment required, billed every four weeks.</em></div>
+            <a class="btn package-cta" href="build-your-estimate.html?package=blossom#builder">Start with BLOSSOM</a>
           </article>
           <article class="package-card">
             <h3>BLOOM</h3>
+            <p class="package-tagline">For maximum visibility</p>
             <ul class="package-list">
               <li><strong>5</strong> original posts per week</li>
               <li><strong>20</strong> original content pieces per cycle</li>
@@ -228,6 +257,7 @@
               <li>Personalized Stories strategy guide</li>
             </ul>
             <div class="package-price"><span>$3,800</span><small>per 4 weeks</small><em>Three-month initial commitment required, billed every four weeks.</em></div>
+            <a class="btn package-cta" href="build-your-estimate.html?package=bloom#builder">Choose BLOOM</a>
           </article>
             </div>
             <button class="package-btn package-btn-prev" type="button" data-package-prev aria-label="Previous package">‹</button>
@@ -241,7 +271,7 @@
             <p>Explore standalone content creation, Meta advertising, DM automations and additional social media services to create a package tailored to your business.</p>
             <p style="margin-top:8px">No management package required.</p>
           </div>
-          <a class="btn" href="custom-marketing-services.html">Build My Estimate</a>
+          <a class="btn" href="build-your-estimate.html">Build My Estimate</a>
         </div>
       </div>
     </section>
@@ -253,6 +283,7 @@
           <h2 id="connect-heading">Give your brand a facelift.</h2>
           <p class="lead">I'd love to learn more about your business, your social media goals and what you're looking for.</p>
           <p class="lead">Whether you have a specific project in mind or aren't quite sure where to start, send me a message and we can figure it out together.</p>
+          <p class="note">I reply within 1 business day.</p>
           <div class="contact-links">
             <a href="mailto:liftedcreativeco@gmail.com"><span>Email</span><strong>liftedcreativeco@gmail.com</strong><span aria-hidden="true">↗</span></a>
             <a href="sms:+15712529652"><span>Text</span><strong>(571) 252-9652</strong><span aria-hidden="true">↗</span></a>
@@ -267,7 +298,7 @@
             <legend style="font-weight:600;color:var(--forest);margin-bottom:7px">Services of interest</legend>
             <div class="checks">
               <label class="check"><input type="checkbox" name="services" value="Social Media Management"> Social Media Management</label>
-              <label class="check"><input type="checkbox" name="services" value="Content Capture & Creation"> Content Capture &amp; Creation</label>
+              <label class="check"><input type="checkbox" name="services" value="Standalone Content Creation"> Standalone Content Creation</label>
               <label class="check"><input type="checkbox" name="services" value="Meta Ads Management"> Meta Ads Management</label>
               <label class="check"><input type="checkbox" name="services" value="Organic Content Amplification"> Organic Content Amplification</label>
               <label class="check"><input type="checkbox" name="services" value="Custom DM Automation"> Custom DM Automation</label>
@@ -287,22 +318,12 @@
   <footer class="footer">
     <div class="footer-inner">
       <div><a class="wordmark footer-logo" href="index.html" aria-label="Lifted Creative Co. home"><img src="assets/lifted-logo.png" alt="Lifted Creative Co."></a><p>Social media strategy, content creation, management and Meta advertising for brands in Northern Virginia and beyond.</p></div>
-      <div><h3>Explore</h3><ul><li><a href="index.html">Home</a></li><li><a href="custom-marketing-services.html">Social Media Estimate</a></li><li><a href="work-samples.html">Work Samples</a></li><li><a href="#page-1">Let's Connect</a></li></ul></div>
+      <div><h3>Explore</h3><ul><li><a href="index.html">Home</a></li><li><a href="build-your-estimate.html">Social Media Estimate</a></li><li><a href="work-samples.html">Work Samples</a></li><li><a href="#page-1">Let's Connect</a></li></ul></div>
       <div><h3>Contact</h3><ul><li><a href="mailto:liftedcreativeco@gmail.com">liftedcreativeco@gmail.com</a></li><li><a href="sms:+15712529652">(571) 252-9652</a></li><li><a href="privacy-policy.html">Privacy Policy</a></li></ul></div>
     </div>
     <div class="footer-bottom">© 2026 Lifted Creative Co., LLC.</div>
   </footer>
   <script async src="https://www.instagram.com/embed.js"></script>
   <script src="script.js"></script>
-  <script>
-  (function(){
-    var header=document.querySelector('[data-header]');
-    var onScroll=function(){header.classList.toggle('scrolled',window.scrollY>8)};
-    onScroll();window.addEventListener('scroll',onScroll,{passive:true});
-    var btn=document.querySelector('[data-menu]'),nav=document.getElementById('nav');
-    btn.addEventListener('click',function(){var o=nav.classList.toggle('open');btn.setAttribute('aria-expanded',o)});
-    nav.addEventListener('click',function(e){if(e.target.tagName==='A'&&!e.target.closest('.has-menu')){nav.classList.remove('open');btn.setAttribute('aria-expanded','false')}});
-  })();
-  </script>
 </body>
 </html>
