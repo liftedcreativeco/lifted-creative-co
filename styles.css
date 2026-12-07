@@ -1243,3 +1243,12 @@ h1,h2,h3,.package-price span{font-family:"Playfair Display",serif!important}
 @media (max-width:860px){
   .yum-feature{grid-template-columns:1fr}
 }
+
+/* Highlight funnel examples (estimate builder) */
+.highlight-examples{margin:16px 0 18px}
+.highlight-examples .small{margin-bottom:12px}
+.highlight-row{display:flex;gap:18px;flex-wrap:wrap}
+.highlight-bubble{display:flex;flex-direction:column;align-items:center;gap:8px;width:92px;text-align:center}
+.highlight-bubble .hl-icon{width:64px;height:64px;border-radius:50%;background:#f7f1ec;border:1px solid #e5d9cf;display:flex;align-items:center;justify-content:center;color:#211816}
+.highlight-bubble .hl-icon svg{width:28px;height:28px}
+.highlight-bubble em{font-style:normal;font-size:12px;font-weight:700;line-height:1.3}
