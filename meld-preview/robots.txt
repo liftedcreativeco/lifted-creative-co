@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://liftedcreativeco.com/sitemap.xml
