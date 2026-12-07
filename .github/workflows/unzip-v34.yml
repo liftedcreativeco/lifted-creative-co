@@ -9,7 +9,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Unzip v34 deploy over site files
-        run: unzip -o meld-preview-v34-deploy.zip
+        run: |
+          unzip -o meld-preview-v34-deploy.zip
+          # v34 zip wraps the site in a meld-preview/ folder; flatten it to the repo root
+          if [ -d meld-preview ]; then cp -r meld-preview/. .; rm -rf meld-preview; fi
       - name: Commit unzipped files
         run: |
           git config user.name "github-actions[bot]"
