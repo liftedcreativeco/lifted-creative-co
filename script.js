@@ -55,23 +55,30 @@ function validateForm(form) {
 
 function handlePreviewForm(form) {
   form.addEventListener('submit', event => {
-    event.preventDefault();
-    const message = form.querySelector('.form-message');
     if (!validateForm(form)) {
+      event.preventDefault();
+      const message = form.querySelector('.form-message');
       if (message) {
         message.className = 'form-message failure';
         message.textContent = "Your inquiry couldn't be sent. Please try again or reach out to me directly by email or text.";
       }
-      return;
     }
-    if (message) {
-      message.className = 'form-message failure';
-      message.textContent = 'Preview note: the form backend still needs to be connected and tested before launch. Please use the email or text options on this page for now.';
-    }
+    // When valid, the form submits normally to FormSubmit.
   });
 }
 
+function showSubmittedMessage() {
+  const params = new URLSearchParams(window.location.search);
+  if (params.get('submitted') !== '1') return;
+  const message = document.querySelector('form[data-inquiry-form] .form-message');
+  if (message) {
+    message.className = 'form-message success';
+    message.textContent = "Thanks so much — your inquiry was sent! I've got your estimate, and I'll be in touch within 1 business day.";
+  }
+}
+
 document.querySelectorAll('form[data-inquiry-form]').forEach(handlePreviewForm);
+showSubmittedMessage();
 
 function initReviewCarousel() {
   const carousel = document.querySelector('[data-review-carousel]');
