@@ -1250,3 +1250,9 @@ h1,h2,h3,.package-price span{font-family:"Playfair Display",serif!important}
 .highlights-demo-video{display:block;width:100%;max-width:260px;margin:0 auto;border-radius:18px;border:1px solid #e5d9cf}
 .form-message.success{color:#2F5233;font-weight:600}
 .form-message.failure{color:#9B2C2C;font-weight:600}
+
+/* Submitted inquiry: replace the whole form with a confirmation */
+form.form-submitted{display:flex;align-items:center;justify-content:center;min-height:320px;text-align:center}
+.form-confirmation{max-width:420px;margin:0 auto;padding:24px 8px}
+.form-confirmation h3{margin:0 0 12px;color:var(--forest);font-size:clamp(1.6rem,3vw,2.1rem);line-height:1.2}
+.form-confirmation p{margin:0;color:var(--muted);font-size:1.05rem;line-height:1.6}

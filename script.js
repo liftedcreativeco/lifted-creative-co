@@ -70,13 +70,14 @@ function handlePreviewForm(form) {
 function showSubmittedMessage() {
   const params = new URLSearchParams(window.location.search);
   if (params.get('submitted') !== '1') return;
-  const message = document.querySelector('form[data-inquiry-form] .form-message');
-  if (message) {
-    message.className = 'form-message success';
-    message.textContent = document.querySelector('[name="bouquet_summary"]')
-      ? "Thanks so much — your inquiry was sent! I've got your estimate, and I'll be in touch within 1 business day."
-      : "Thanks so much — your inquiry was sent! I'll be in touch within 1 business day.";
-  }
+  const form = document.querySelector('form[data-inquiry-form]');
+  if (!form) return;
+  form.classList.add('form-submitted');
+  form.innerHTML = `
+    <div class="form-confirmation" role="status" aria-live="polite">
+      <h3>We received your inquiry. Thank you!</h3>
+      <p>We will be in touch with you in 1–2 business days.</p>
+    </div>`;
 }
 
 document.querySelectorAll('form[data-inquiry-form]').forEach(handlePreviewForm);
