@@ -63,7 +63,7 @@ function handlePreviewForm(form) {
         message.textContent = "Your inquiry couldn't be sent. Please try again or reach out to me directly by email or text.";
       }
     }
-    // When valid, the form submits normally to FormSubmit.
+    // When valid, the form submits normally to Web3Forms.
   });
 }
 
@@ -73,7 +73,9 @@ function showSubmittedMessage() {
   const message = document.querySelector('form[data-inquiry-form] .form-message');
   if (message) {
     message.className = 'form-message success';
-    message.textContent = "Thanks so much — your inquiry was sent! I've got your estimate, and I'll be in touch within 1 business day.";
+    message.textContent = document.querySelector('[name="bouquet_summary"]')
+      ? "Thanks so much — your inquiry was sent! I've got your estimate, and I'll be in touch within 1 business day."
+      : "Thanks so much — your inquiry was sent! I'll be in touch within 1 business day.";
   }
 }
 
